@@ -1,5 +1,6 @@
-.globl _start
-_start:
+
+.globl main
+main:
 
         mov w8, #93     // exit syscall is #93
         mov x0, #0      // #0 = return 0
