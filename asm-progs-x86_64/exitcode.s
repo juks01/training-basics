@@ -8,4 +8,5 @@ main:
         mov $60, %rax
 	/* exit code (77) to reg.dest.idx */
  	mov $77, %rdi
+	/* Invoke syscall to proceed orders */
 	syscall
