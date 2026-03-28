@@ -2,13 +2,36 @@
 
 set -e
 
-if [ -z "$1" ]; then
-	echo "Give file base name as argument. (ex. hello to compile hello.s)"
+srcpath="asm-progs-$(arch)"
+binpath="bin-$(arch)"
+objpath="obj-$(arch)"
+
+if [ $# -eq 0 ] || [ "$1" = "-h" ] || [ "$1" = "--help" ]; then
+	echo "Give assembly source filename without extension as argument."
+	echo "  ex: ./compile-asm hello"
+	echo "      to compile from $srcpath/hello.s"
+	echo "                  to  $binpath/hello"
+	echo "Architecture will be automatically detected."
+elif [ ! -f $srcpath/$1.s ]; then
+	echo "File $srcpath/$1.s not found."
 else
+	binfile="${1##*/}"
+	objfile="${1##*/}.o"
+
+	if [ ! -d $binpath ]; then
+		mkdir $binpath
+	fi
+
+	if [ ! -d $objpath ]; then
+		mkdir $objpath
+	fi
+
 	echo "--- Compiling..."
-	as -o $1.o $1.s
-	gcc -no-pie -o $1 $1.o
+	as             -o $objpath/$objfile    $srcpath/$1.s
+	echo "  Created object file: $objpath/$objfile  from source:  $srcpath/$1.s"
+	gcc -no-pie    -o $binpath/$binfile    $objpath/$objfile
+	echo "  Created executable file: $binpath/$binfile  from source:  $objpath/$objfile"
 	echo "--- Running executable:"
 	echo "-----------------------"
-	./$1
+	./$binpath/$binfile
 fi
