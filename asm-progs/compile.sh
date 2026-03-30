@@ -2,7 +2,7 @@
 
 set -e
 
-srcpath="asm-progs-$(arch)"
+srcpath="$(arch)"
 binpath="bin-$(arch)"
 objpath="obj-$(arch)"
 
