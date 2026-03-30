@@ -2,6 +2,19 @@
 
 set -e
 
+if [ ! command -v gcc >/dev/null 2>&1 ]; then
+    if [ ! command -v clang >/dev/null 2>&1 ]; then
+        echo "No compiler (gcc or clang) found. Please install one."
+        exit 1
+    else
+        compiler="clang "
+    fi
+    exit 1
+else
+    compiler="gcc "
+fi
+
+
 srcpath="$(arch)"
 binpath="bin-$(arch)"
 objpath="obj-$(arch)"
@@ -29,7 +42,7 @@ else
 	echo "--- Compiling..."
 	as             -o $objpath/$objfile    $srcpath/$1.s
 	echo "  Created object file: $objpath/$objfile  from source:  $srcpath/$1.s"
-	gcc -no-pie    -o $binpath/$binfile    $objpath/$objfile
+	$compiler -no-pie    -o $binpath/$binfile    $objpath/$objfile
 	echo "  Created executable file: $binpath/$binfile  from source:  $objpath/$objfile"
 	echo "--- Running executable:"
 	echo "-----------------------"
