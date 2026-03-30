@@ -2,6 +2,15 @@
 
 set -e
 
+if [ $(command -v gcc) ]; then
+    compiler="gcc "
+elif [ $(command -v clang) ]; then
+    compiler="clang "
+else
+    echo "No compiler (gcc/clang) found. Please install one."
+    exit 1
+fi
+
 binpath="bin-$(arch)"
 objpath="obj-$(arch)"
 
@@ -22,7 +31,7 @@ else
 
 	echo "--- Compiling..."
 	# Argument -no-pie is needed because of some Ubuntu thingy(?)
-	gcc -Wall -Wextra -no-pie    -o $binpath/$binfile    $1.c
+	$compiler -Wall -Wextra -no-pie    -o $binpath/$binfile    $1.c
 	echo "  Created executable file: $binpath/$binfile  from source:  $1.c"
 	echo "--- Running executable:"
 	echo "-----------------------"

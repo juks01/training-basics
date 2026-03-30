@@ -2,16 +2,13 @@
 
 set -e
 
-if [ ! command -v gcc >/dev/null 2>&1 ]; then
-    if [ ! command -v clang >/dev/null 2>&1 ]; then
-        echo "No compiler (gcc or clang) found. Please install one."
-        exit 1
-    else
-        compiler="clang "
-    fi
-    exit 1
-else
+if [ $(command -v gcc) ]; then
     compiler="gcc "
+elif [ $(command -v clang) ]; then
+    compiler="clang "
+else
+    echo "No compiler (gcc/clang) found. Please install one."
+    exit 1
 fi
 
 
