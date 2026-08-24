@@ -21,7 +21,7 @@ if [ $# -eq 0 ] || [ "$1" = "-h" ] || [ "$1" = "--help" ]; then
 	echo "  ex: ./compile-asm hello"
 	echo "      to compile from $srcpath/hello.s"
 	echo "                  to  $binpath/hello"
-	echo "Architecture will be automatically detected."
+	echo "Architecture will be automatically detected. (if supported)"
 elif [ ! -f $srcpath/$1.s ]; then
 	echo "File $srcpath/$1.s not found."
 else
