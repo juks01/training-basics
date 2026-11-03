@@ -18,9 +18,16 @@ if [ $# -eq 0 ] || [ "$1" = "-h" ] || [ "$1" = "--help" ]; then
 elif [ ! -f $1/src/main.rs ]; then
 	echo "File $1/src/main.rs not found."
 else
-	cd $1
-	echo "--- Compiling..."
-	cargo run
-	echo "  Created executable file: $1/target/debug/$1"
+	srcdir=${1%/}
+	cd $srcdir
+	echo "----------------------"
+	echo "---  Compiling...  ---"
+	echo "----------------------"
+	cargo build
+	echo "  Created executable file: $srcdir/target/debug/$srcdir"
+	cd ..
 	echo "-----------------------"
+        echo "--- Running executable:"
+        echo "-----------------------"
+	./$srcdir/target/debug/$srcdir
 fi
