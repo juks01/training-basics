@@ -1,5 +1,6 @@
 .env
 .venv/
 c-progs/build/
+c-progs/bin-*/
 obj*/
 bin*/

@@ -1,0 +1,57 @@
+
+== INSTRUCTIONS FOR SQL BASICS PART 1 ===
+- Common
+- CREATE TABLE
+- INSERT INTO (table)
+- SELECT FROM (table)
+
+
+
+== COMMON ==
+Most used command in SQL is SELECT.
+Syntax: SELECT column1, column2 FROM some_table_name;
+Comments starts with: --
+SQL don't care about line feeds. So you can use line feeds freely to do human readable code.
+But to use SELECT we have to have some target table to SELECT from.
+So first step is to create some kind of table.
+
+
+
+== CREATE TABLE ==
+(You may have noticed SQL commands are usually written in capical case. Not necessary, but advisable.)
+We need to use (pseudo code):
+    CREATE TABLE some_table_name (
+        column1name datatype property1 property2 ... ,
+        column2name datatype property1 ... ,
+        column3name datatype property1 ... 
+    );
+
+Example with real code:
+    check file 1-begin/create-table.sql for example with instructions.
+
+
+
+== INSERT INTO ==
+To get some results from table we also need some data rows into the table.
+So lets learn how to add some rows in our table.
+(In most cases the is some PRIMARY KEY id column whitch will have incremental value automatically so don't try to define it.)
+    INSERT INTO some_table_name
+        (column1, column2, column3, ...)
+        VALUES
+        (value1, value2, value3, ...);
+
+Example with real code:
+    check file 1-begin/insert-rows.sql for example with instructions.
+
+
+
+== SELECT FROM ==
+And finally! List rows in table.
+You can list all or just some of columns and give values for them.
+    SELECT column1, column2, column3
+    FROM some_table_name;
+
+Example with real code:
+    check file 1-begin/select-rows.sql for example with instructions.
+
+
