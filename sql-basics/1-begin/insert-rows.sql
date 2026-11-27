@@ -28,7 +28,7 @@ INSERT INTO contacts (
 
 INSERT INTO contacts (first_name, last_name, email, phone)
     VALUES
-        ('Jone', 'Doe', 'jone.doe@mail.com', '012 123 4567'),
+        ('Jane', 'Doe', 'jane.doe@mail.com', '012 123 4567'),
         ('James', 'Bond', 'james.bond@mail.com', '034 123 9876');
 
 

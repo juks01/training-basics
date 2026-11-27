@@ -4,3 +4,5 @@ c-progs/build/
 c-progs/bin-*/
 obj*/
 bin*/
+
+sql-basics/1-begin/1-begin.db

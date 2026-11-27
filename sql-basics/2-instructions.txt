@@ -1,0 +1,34 @@
+
+== INSTRUCTIONS FOR SQL BASICS PART 2 ===
+- SELECT .. FROM .. LIMIT .. and OFFSET ..
+- SELECT .. FROM .. ORDER BY ..
+- SELECT .. FROM .. WHERE ..
+- And more or WHERE ...
+
+
+== LIMIT and OFFSET ==
+- LIMIT limits the result rows in wanted num. Like LIMIT 5 -> first 5 result rows.
+- OFFSET starts listing result rows from wanted row numeber. Like OFFSET 2 -> Start from row 2.
+- These two can be combined. Most common way to make browsable pages on frontend like:
+-   Page 1 showing results 0-30:  LIMIT 30 OFFSET 0
+-   Page 2 showing results 31-60: LIMIT 30 OFFSET 31
+- Usually this needs to be combined with ORDER BY so we can be sure whitch results to show.
+
+
+
+== ORDER BY ===
+- Orders rows by wanted row/rows. Like ordering by last name:
+-   SELECT * FROM contacts ORDER BY last_name;
+
+
+
+== WHERE ==
+- WHERE defines filterin options for results. And there is A LOT of them.
+- Soon we should do mode complicated table to really show how WHERE works.
+- But for now we can filter contact with lastname 'Doe' like this:
+-   SELECT * FROM contacts WHERE last_name = 'Doe';
+- This kind of comparison is case sensitive. We will inspect different comparison methods later...
+
+
+
+
