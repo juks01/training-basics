@@ -1,13 +1,14 @@
 # Project Title
 
 Kind of demo project of basics of programming to digest "everything".
-Only goal is to learn as much basics as possible to remember from memory as possible.
-The point is throwing some code and descriptions just from memory.
-So if you find ANYTHING TO IMPOVE please inform me.
 
 ## Description
 
-An in-depth paragraph about your project and overview of use.
+Only goal is to learn as much basics as possible to remember just from memory.
+The point is throwing some code and descriptions/comments just from memory.
+So if you find ANYTHING TO IMPOVE please inform me.
+!NOTICE! This IS NOT any kind of tutorial or best practices example!
+!NOTICE! This just code and code comments thrown freely from memory.
 
 ## Getting Started
 
